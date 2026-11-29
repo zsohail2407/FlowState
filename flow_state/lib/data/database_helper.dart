@@ -15,13 +15,22 @@ import '../core/constants.dart';
 ///   final db = await DatabaseHelper.instance.database;
 ///   await db.insert('subjects', subject.toMap());
 class DatabaseHelper {
-  DatabaseHelper._();
-  static final DatabaseHelper instance = DatabaseHelper._();
+  DatabaseHelper._(this._path);
+
+  /// The app's database, saved on the phone.
+  static final DatabaseHelper instance = DatabaseHelper._(null);
+
+  /// A new, empty database that lives only in memory. For unit tests only:
+  /// it disappears when closed.
+  factory DatabaseHelper.inMemory() => DatabaseHelper._(inMemoryDatabasePath);
 
   // Table names, so repositories don't type the strings by hand.
   static const String subjectsTable = 'subjects';
   static const String sessionsTable = 'sessions';
   static const String interruptionsTable = 'interruptions';
+
+  /// Where the database is. null means the normal file on the phone.
+  final String? _path;
 
   Database? _database;
 
@@ -32,8 +41,7 @@ class DatabaseHelper {
   }
 
   Future<Database> _open() async {
-    final folder = await getDatabasesPath();
-    final path = join(folder, AppConstants.dbName);
+    final path = _path ?? join(await getDatabasesPath(), AppConstants.dbName);
     return openDatabase(
       path,
       version: AppConstants.dbVersion,
