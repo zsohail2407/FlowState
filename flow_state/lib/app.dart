@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'core/constants.dart';
+import 'core/routes.dart';
+import 'core/theme.dart';
 
-/// Root widget. Theme, routes and providers are added in Z2/Z3.
+/// Root widget. Providers are added in Z5 and later.
 class FlowStateApp extends StatelessWidget {
   const FlowStateApp({super.key});
 
@@ -11,9 +13,12 @@ class FlowStateApp extends StatelessWidget {
     return MaterialApp(
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
-      home: const Scaffold(
-        body: Center(child: Text(AppConstants.appName)),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.dark,
+      // Goes to Splash instead once auth exists (Z5/Z6).
+      initialRoute: AppRoutes.main,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
 }

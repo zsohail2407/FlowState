@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1047779564927",
+    "project_id": "flowstate-269c8",
+    "storage_bucket": "flowstate-269c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1047779564927:android:6b180199b54d2d3d0c0e4a",
+        "android_client_info": {
+          "package_name": "com.example.flow_state"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcWV0Nd5OeEtRAinqDY4L62bJObVAOHEM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
