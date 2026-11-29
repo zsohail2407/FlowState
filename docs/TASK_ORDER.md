@@ -10,6 +10,8 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 **How to read this file:** work through the steps from top to bottom. Tasks in the same step can be done **at the same time** by different people. A task may only start when everything in its **Waits for** column is done. "Nothing" means it can start right away.
 
+**✅ = done** (last updated 30 Nov 2026).
+
 ---
 
 ## 1. Step-by-Step Order
@@ -18,7 +20,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **Z1** | Zoha | Project setup, packages, folder structure, constants | Nothing |
+| ✅ **Z1** | Zoha | Project setup, packages, folder structure, constants | Nothing |
 
 > Everyone is blocked until Z1 is done. Do it on day one and push it to `main`.
 
@@ -28,23 +30,23 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | --- | --- | --- | --- |
 | **Z2** | Zoha | Theme (`core/theme.dart`) | Z1 |
 | **Z4** | Zoha | Firebase setup and connection | Z1 |
-| **A1** | Ali | Models: Subject, FocusSession, Interruption, Insight | Z1 |
+| ✅ **A1** | Ali | Models: Subject, FocusSession, Interruption, Insight | Z1 |
 
 ### Step 3 — Build on the foundation (Week 1–2)
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
 | **Z3** | Zoha | Routes and bottom navigation shell | Z1, Z2 |
-| **A2** | Ali | `DatabaseHelper` (tables, versioning) | A1 |
+| ✅ **A2** | Ali | `DatabaseHelper` (tables, versioning) | A1 |
 | **F1** | Zainab | `FocusScoreCalculator` + unit tests | A1 |
 | **F4** | Zainab | `SessionProvider` | A1 |
-| **A6** | Ali | `InsightsEngine` rules IN-01 to IN-03 + tests | A1 |
+| ✅ **A6** | Ali | `InsightsEngine` rules IN-01 to IN-03 + tests | A1 |
 
 ### Step 4 — Data layer and auth (Week 2)
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **A3** | Ali | `SessionRepository` and `SubjectRepository` | A1, A2 |
+| ✅ **A3** | Ali | `SessionRepository` and `SubjectRepository` | A1, A2 |
 | **Z5** | Zoha | Auth service, Splash, Login, Sign Up, Forgot Password | Z2, Z4 |
 
 > **A3 is the most important task in the project.** Session saving, History, Stats and Home all depend on it.
@@ -123,7 +125,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 
 | # | Task | Week | Needs from a teammate |
 | --- | --- | --- | --- |
-| 1 | Z1 Project setup | 1 | Nothing, you start the project |
+| 1 | ✅ Z1 Project setup | 1 | Nothing, you start the project |
 | 2 | Z2 Theme | 1 | Nothing |
 | 3 | Z4 Firebase | 1 | Nothing |
 | 4 | Z3 Routes and nav shell | 1 | Nothing |
@@ -153,10 +155,10 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 
 | # | Task | Week | Needs from a teammate |
 | --- | --- | --- | --- |
-| 1 | A1 Models | 1 | **Zoha's Z1** (project exists) |
-| 2 | A2 DatabaseHelper | 1 | Nothing new |
-| 3 | A3 Repositories | 1–2 | Nothing new |
-| 4 | A6 InsightsEngine + tests | 2–3 | Nothing new |
+| 1 | ✅ A1 Models | 1 | **Zoha's Z1** (project exists) |
+| 2 | ✅ A2 DatabaseHelper | 1 | Nothing new |
+| 3 | ✅ A3 Repositories | 1–2 | Nothing new |
+| 4 | ✅ A6 InsightsEngine + tests | 2–3 | Nothing new |
 | 5 | A4 History list | 3 | **Zoha's Z3** (nav) and **Zainab's F6** (saved sessions) |
 | 6 | A5 Stats week chart | 4 | **Zainab's F6** (saved sessions) |
 | 7 | A7 Insights screen | 4 | **Zoha's Z3** (nav) |
