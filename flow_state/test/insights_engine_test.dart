@@ -116,6 +116,27 @@ void main() {
       expect(insight!.finding, 'Your focus usually breaks around 42 min.');
       expect(insight.advice, 'Try 37-minute sessions with a short break.');
     });
+
+    test('focus breaking in the first minute suggests 5 minutes', () {
+      // Every session: left the app after 40 seconds -> minute 0.
+      final interruptions = [
+        for (var i = 1; i <= 5; i++)
+          Interruption(sessionId: i, leftAt: DateTime(2026, 11, 24, 9, 0, 40)),
+      ];
+      final insight = InsightsEngine.focusDropOff(sessions, interruptions);
+      expect(
+        insight!.finding,
+        'Your focus usually breaks in the first minute.',
+      );
+      expect(insight.advice, 'Try 5-minute sessions with a short break.');
+    });
+
+    test('never suggests less than 5 minutes', () {
+      final interruptions = [for (var i = 1; i <= 5; i++) leftAfter(i, 8)];
+      final insight = InsightsEngine.focusDropOff(sessions, interruptions);
+      expect(insight!.finding, 'Your focus usually breaks around 8 min.');
+      expect(insight.advice, 'Try 5-minute sessions with a short break.');
+    });
   });
 
   group('IN-03 best subject', () {

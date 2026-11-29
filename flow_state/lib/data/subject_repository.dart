@@ -31,11 +31,12 @@ class SubjectRepository {
   }
 
   /// Saves a new subject at the end of the list and returns it with its id.
-  /// Throws a DatabaseException if the user already has a subject with
-  /// exactly this name.
+  /// Spaces around the name are removed. Throws a DatabaseException if the
+  /// user already has a subject with this name (upper/lower case ignored).
   Future<Subject> insert(Subject subject) async {
     final db = await _dbHelper.database;
     final toSave = subject.copyWith(
+      name: subject.name.trim(),
       sortOrder: await _nextSortOrder(db, subject.userId),
     );
     final id = await db.insert(_table, toSave.toMap());
@@ -52,9 +53,11 @@ class SubjectRepository {
   }) async {
     final db = await _dbHelper.database;
     final cleanName = name.trim();
+    // The name column ignores upper/lower case (see DatabaseHelper),
+    // so 'dsa' finds 'DSA'.
     final rows = await db.query(
       _table,
-      where: 'user_id = ? AND name = ? COLLATE NOCASE',
+      where: 'user_id = ? AND name = ?',
       whereArgs: [userId, cleanName],
       limit: 1,
     );
@@ -70,7 +73,8 @@ class SubjectRepository {
     );
   }
 
-  /// Saves a changed name or color.
+  /// Saves a changed name or color. Spaces around the name are removed.
+  /// Throws a DatabaseException if the new name is already used.
   Future<void> update(Subject subject) async {
     if (subject.id == null) {
       throw ArgumentError('This subject has no id yet. Use insert() first.');
@@ -78,7 +82,7 @@ class SubjectRepository {
     final db = await _dbHelper.database;
     await db.update(
       _table,
-      subject.toMap(),
+      subject.copyWith(name: subject.name.trim()).toMap(),
       where: 'id = ?',
       whereArgs: [subject.id],
     );

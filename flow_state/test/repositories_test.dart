@@ -77,6 +77,33 @@ void main() {
       );
     });
 
+    test('names differing only in case or spaces are duplicates', () async {
+      await subjects.insert(newSubject('DSA'));
+      expect(
+        () => subjects.insert(newSubject('  dsa ')),
+        throwsA(isA<DatabaseException>()),
+      );
+      // A different user may still use the same name.
+      await subjects.insert(newSubject('dsa', userId: 'u2'));
+    });
+
+    test('insert and update remove spaces around the name', () async {
+      final s = await subjects.insert(newSubject('  Calculus '));
+      expect(s.name, 'Calculus');
+
+      await subjects.update(s.copyWith(name: ' Linear Algebra  '));
+      expect((await subjects.getAll('u1')).single.name, 'Linear Algebra');
+    });
+
+    test('renaming to an existing name is rejected', () async {
+      await subjects.insert(newSubject('DSA'));
+      final other = await subjects.insert(newSubject('Calculus'));
+      expect(
+        () => subjects.update(other.copyWith(name: 'dsa')),
+        throwsA(isA<DatabaseException>()),
+      );
+    });
+
     test('findOrCreate reuses a subject, ignoring case and spaces', () async {
       final first = await subjects.findOrCreate(
         userId: 'u1',

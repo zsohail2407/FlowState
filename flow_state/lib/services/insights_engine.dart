@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../models/focus_session.dart';
@@ -27,6 +29,10 @@ class InsightsEngine {
   static const int minSessionsPerTimeSlot = 2;
   static const int minSessionsForDropOff = 5;
   static const int minSessionsPerSubject = 2;
+
+  /// IN-02 never suggests sessions shorter than this: the shortest length
+  /// New Session allows (FR-NEW-03).
+  static const int minSuggestedMinutes = 5;
 
   /// Runs every rule and returns the insights that have enough data.
   static List<Insight> generate({
@@ -104,12 +110,16 @@ class InsightsEngine {
     if (minutes.length < minSessionsForDropOff) return null;
 
     final breakMinute = median(minutes);
-    // Suggest stopping a little before focus usually breaks.
-    final suggested = breakMinute > 10 ? breakMinute - 5 : breakMinute;
+    // Suggest stopping a little before focus usually breaks, but never
+    // shorter than the shortest session the app allows.
+    final suggested = max(breakMinute - 5, minSuggestedMinutes);
+    final when = breakMinute < 1
+        ? 'in the first minute'
+        : 'around $breakMinute min';
 
     return Insight(
       title: 'Focus drop-off',
-      finding: 'Your focus usually breaks around $breakMinute min.',
+      finding: 'Your focus usually breaks $when.',
       advice: 'Try $suggested-minute sessions with a short break.',
       icon: Icons.hourglass_bottom,
     );

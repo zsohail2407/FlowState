@@ -59,11 +59,13 @@ class DatabaseHelper {
 
   /// Runs only once: the first time the app is installed.
   Future<void> _onCreate(Database db, int version) async {
+    // COLLATE NOCASE: "DSA" and "dsa" count as the same name, so the
+    // UNIQUE rule below stops near-duplicate subjects.
     await db.execute('''
       CREATE TABLE $subjectsTable (
         id          INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id     TEXT    NOT NULL,
-        name        TEXT    NOT NULL,
+        name        TEXT    NOT NULL COLLATE NOCASE,
         color       INTEGER NOT NULL,
         sort_order  INTEGER NOT NULL DEFAULT 0,
         created_at  INTEGER NOT NULL,
