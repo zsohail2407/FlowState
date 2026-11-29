@@ -708,11 +708,148 @@ Each member owns one area from database to UI, so everyone learns the full stack
 
 **Interfaces to agree on in Week 1** (so people can work in parallel):
 
-1. The model classes (`Subject`, `FocusSession`, `Interruption`): Zoha writes them first.
-2. Repository method names, e.g. `SessionRepository.insert(FocusSession)`, `getByRange(userId, from, to)`.
-3. The theme (`core/theme.dart`): Zainab writes it first.
+1. The model classes (`Subject`, `FocusSession`, `Interruption`): Ali writes them first.
+2. Repository method names, e.g. `SessionRepository.insert(FocusSession)`, `getByRange(userId, from, to)`: Ali proposes, everyone agrees.
+3. The theme (`core/theme.dart`): Zoha writes it first.
 
 **Git workflow:** one branch per feature (`feature/login`, `feature/active-session`, …), a pull request to `main`, at least one teammate reviews before merging. See [GIT\_GUIDE.md](../GIT_GUIDE.md).
+
+### 14.1 Member Assignment (randomly drawn)
+
+The three areas above were assigned to members by a random shuffle, so the split is neutral. Zainab remains Group Leader (coordination and final say on disputes) regardless of the area she drew.
+
+| Member | Area |
+| --- | --- |
+| **Zoha Sohail** (BSCS25020) | Member 1: App shell, Auth \& Profile |
+| **Zainab Tariq** (BSCS25086), Group Leader | Member 2: Focus Session |
+| **Ali Zafar Awan** (BSCS25042) | Member 3: Data, History \& Analytics |
+
+### 14.2 Task List per Member
+
+Task IDs are used in the dependency table in 14.3. Week numbers match [Section 15](#15-milestones).
+
+**Zoha: App shell, Auth \& Profile**
+
+| ID | Task | Week |
+| --- | --- | --- |
+| Z1 | Project setup, packages, folder structure, `constants.dart`, `formatters.dart` | 1 |
+| Z2 | `core/theme.dart` (dark theme first) | 1 |
+| Z3 | `app.dart`, named routes, bottom navigation shell with empty screens | 1 |
+| Z4 | Firebase project setup and connection (`main.dart`) | 1 |
+| Z5 | `AuthService`, `AuthProvider`, Splash, Login, Sign Up, Forgot Password | 2 |
+| Z6 | Logout and auth-state routing (`authStateChanges()` → Login/Home) | 2 |
+| Z7 | `SubjectRepository` UI wiring: Manage Subjects screen (add, edit, delete, reorder) | 5 |
+| Z8 | Profile \& Settings screen, `SettingsProvider` (theme, default length) | 5 |
+| Z9 | Light theme, empty states, polish of shell screens | 5 |
+| Z10 | Login form widget test; review and merge PRs throughout | 3-6 |
+
+**Zainab: Focus Session**
+
+| ID | Task | Week |
+| --- | --- | --- |
+| F1 | `FocusScoreCalculator` (pure Dart) and its unit tests | 1-2 |
+| F2 | New Session screen (form, subject picker, length) | 2 |
+| F3 | Active Session screen: countdown with `Timer.periodic`, pause/resume, state machine (12.4) | 2 |
+| F4 | `SessionProvider` (the active session) | 2 |
+| F5 | `FocusTracker`: `AppLifecycleListener`, 3 s grace period, interruption logging | 3 |
+| F6 | Save finished session and interruptions via repositories | 3 |
+| F7 | Summary screen with score ring (`score_ring.dart`, `CustomPainter`) | 3 |
+| F8 | `hold_to_confirm_button.dart`, double-tap pause gesture | 5 |
+| F9 | Recovery of unfinished sessions, animations (score count-up, ring fill) | 5 |
+| F10 | Widget tests for session widgets | 5-6 |
+
+**Ali: Data, History \& Analytics**
+
+| ID | Task | Week |
+| --- | --- | --- |
+| A1 | Models: `Subject`, `FocusSession`, `Interruption`, `Insight` | 1 |
+| A2 | `DatabaseHelper`: open DB, create tables, versioning | 1 |
+| A3 | `SessionRepository` and `SubjectRepository` (CRUD, `getByRange`) | 1-2 |
+| A4 | `HistoryProvider`, History list (`ListView.builder`, swipe-to-delete with Undo) | 3 |
+| A5 | Stats screen: week bar chart | 4 |
+| A6 | `InsightsEngine` rules IN-01 to IN-03 and its unit tests | 4 |
+| A7 | Insights screen and `insight_card.dart`, `stat_card.dart` | 4 |
+| A8 | Session Detail screen, Home screen showing real data | 4 |
+| A9 | Stats month view, remaining insight rules | 5 |
+| A10 | Seed demo data script for the demo | 6 |
+
+**Shared (all, Week 6):** bug fixing on real Android phones, final report, demo rehearsal.
+
+### 14.3 Task Dependencies
+
+For a step-by-step view of who does what and in what order, see [TASK\_ORDER.md](TASK_ORDER.md). "Depends on" means the task cannot be finished (or properly tested) until the listed task is done. Tasks with no dependency can start on day one.
+
+| Task | Owner | Depends on | Why |
+| --- | --- | --- | --- |
+| Z1 Project setup | Zoha | none | Everyone else needs the project skeleton, so this goes first |
+| Z2 Theme | Zoha | Z1 | Needs the project and `constants.dart` |
+| Z3 Routes and nav shell | Zoha | Z1, Z2 | Screens are placed inside the shell and use the theme |
+| Z4 Firebase setup | Zoha | Z1 | Needs packages added |
+| Z5 Auth screens and service | Zoha | Z2, Z4 | Uses theme and Firebase |
+| Z6 Logout and auth routing | Zoha | Z3, Z5 | Routes depend on the shell and on auth state |
+| Z7 Manage Subjects | Zoha | A3 | Needs `SubjectRepository` |
+| Z8 Profile \& Settings | Zoha | Z5, Z2 | Needs the logged-in user and theme switching |
+| Z9 Light theme and polish | Zoha | Z2, all screens exist | Polishes finished screens |
+| A1 Models | Ali | Z1 | Needs the project to exist (can be drafted in parallel) |
+| A2 DatabaseHelper | Ali | A1, Z1 | Tables mirror the models |
+| A3 Repositories | Ali | A1, A2 | Read and write models through the database |
+| A4 History list | Ali | A3, Z3, F6 | Needs repositories, a nav tab, and saved sessions to show |
+| A5 Stats chart | Ali | A3, F6 | Needs saved session data |
+| A6 InsightsEngine | Ali | A1 | Pure Dart; needs only the models (test with fake lists) |
+| A7 Insights screen | Ali | A6, Z3 | Displays engine output inside the shell |
+| A8 Session Detail and Home | Ali | A3, F6, A4 | Needs real saved sessions and the list to open from |
+| A9 Month view, more rules | Ali | A5, A6 | Extends existing work |
+| A10 Seed data | Ali | A3 | Inserts through repositories |
+| F1 Score calculator | Zainab | A1 | Needs `FocusSession` and `Interruption` fields (can start from the formula in Section 7) |
+| F2 New Session screen | Zainab | Z2, Z3, A3 | Theme, route, and subjects from the repository |
+| F3 Active Session screen | Zainab | F2, Z2 | Starts from the New Session choices |
+| F4 SessionProvider | Zainab | A1 | Holds a `FocusSession` |
+| F5 FocusTracker | Zainab | F3, F4 | Works on the running session state |
+| F6 Save session | Zainab | F1, F5, A3 | Needs the score, interruptions, and repositories |
+| F7 Summary and score ring | Zainab | F1, F6 | Displays the saved score |
+| F8 Hold-to-end, double-tap | Zainab | F3 | Gestures on the Active Session screen |
+| F9 Recovery and animations | Zainab | F6, F7 | Needs saving to work first |
+| F10 Widget tests | Zainab | F7, F8 | Tests finished widgets |
+
+**Critical chain (the one that must not slip):**
+`Z1 → A1 → A2 → A3 → F6 → A4 / A5 / A8`. If the data layer (Ali) is late, Zainab cannot save sessions and Ali's own History and Stats have no data. So Ali's Week 1 tasks are top priority for the whole team.
+
+**Parallel work in Week 1:** after Z1 is done, Zoha (theme, nav, Firebase), Ali (models, database) and Zainab (score calculator, using the formula in Section 7) can all work at the same time.
+
+### 14.4 Halfway Mark (end of Week 3)
+
+The project is 6 weeks long, so the halfway mark is the **end of Week 3**, matching the "Tracking + Score" milestone. At this point FlowState must be able to run one complete focus session from start to finish and show it in History.
+
+**Must be implemented by halfway:**
+
+| Owner | Done by halfway |
+| --- | --- |
+| **Zoha** | Z1 to Z6: project setup, theme, routes, bottom nav, Firebase connected, Sign Up / Login / Logout / Forgot Password working, auth-state routing; Login widget test; first PR reviews done |
+| **Zainab** | F1 to F7: score calculator with passing unit tests, New Session, Active Session with countdown and pause, interruption tracking with 3 s grace period, session and interruptions saved, Summary screen with score ring |
+| **Ali** | A1 to A4: all models, database with tables, both repositories, History list with swipe-to-delete and Undo |
+
+**Halfway demo scenario (everyone must be able to show this on a real Android phone):**
+
+1. Sign up, log in.
+2. Start a New Session (subject, length).
+3. Background the app for more than 3 seconds, return, then finish the session.
+4. Summary shows a correct focus score and interruption count.
+5. The session appears in History; swipe-to-delete works and Undo restores it.
+6. Log out and log back in; the data is still there.
+
+**Halfway checklist:**
+
+- [ ] Packages added, folder structure matches Section 12.3
+- [ ] Firebase auth works (sign up, log in, log out, reset)
+- [ ] SQLite database creates all tables; sessions, subjects and interruptions can be saved and read
+- [ ] `FocusScoreCalculator` unit tests pass (`flutter test`)
+- [ ] Interruptions detected only after the 3 s grace period
+- [ ] Summary screen shows score, band and interruptions
+- [ ] History list loads real sessions; swipe-to-delete with Undo works
+- [ ] Bottom navigation shows placeholder screens for Stats, Insights and Profile
+- [ ] All work is merged to `main` through reviewed pull requests
+
+**Not required by halfway (planned for Weeks 4 to 6):** Stats charts, Insights engine and screen, Session Detail, real data on Home, Manage Subjects and Profile \& Settings screens, month view, hold-to-end button, session recovery, light theme, animations, seed data.
 
 ---
 
