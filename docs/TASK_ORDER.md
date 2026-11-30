@@ -56,7 +56,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
 | **F2** | Zainab | New Session screen | Z2, Z3, A3 |
-| **Z6** | Zoha | Logout and auth-state routing | Z3, Z5 |
+| ✅ **Z6** | Zoha | Logout and auth-state routing | Z3, Z5 |
 | **A10** | Ali | Seed demo data script (can wait until Week 6) | A3 |
 
 ### Step 6 — Active session (Week 2)
@@ -130,7 +130,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | 3 | ✅ Z4 Firebase | 1 | Nothing |
 | 4 | ✅ Z3 Routes and nav shell | 1 | Nothing |
 | 5 | ✅ Z5 Auth screens | 2 | Nothing |
-| 6 | Z6 Logout and routing | 2 | Nothing |
+| 6 | ✅ Z6 Logout and routing | 2 | Nothing |
 | 7 | Z10 Login test, PR reviews | 3+ | Nothing |
 | 8 | Z7 Manage Subjects | 5 | **Ali's A3** (repositories) |
 | 9 | Z8 Profile & Settings | 5 | Nothing |
