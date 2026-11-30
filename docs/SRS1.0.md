@@ -732,11 +732,11 @@ Task IDs are used in the dependency table in 14.3. Week numbers match [Section 1
 
 | ID | Task | Week |
 | --- | --- | --- |
-| Z1 | Project setup, packages, folder structure, `constants.dart`, `formatters.dart` | 1 |
-| Z2 | `core/theme.dart` (dark theme first) | 1 |
-| Z3 | `app.dart`, named routes, bottom navigation shell with empty screens | 1 |
-| Z4 | Firebase project setup and connection (`main.dart`) | 1 |
-| Z5 | `AuthService`, `AuthProvider`, Splash, Login, Sign Up, Forgot Password | 2 |
+| ✅ Z1 | Project setup, packages, folder structure, `constants.dart`, `formatters.dart` | 1 |
+| ✅ Z2 | `core/theme.dart` (dark theme first) | 1 |
+| ✅ Z3 | `app.dart`, named routes, bottom navigation shell with empty screens | 1 |
+| ✅ Z4 | Firebase project setup and connection (`main.dart`) | 1 |
+| ✅ Z5 | `AuthService`, `AuthProvider`, Splash, Login, Sign Up, Forgot Password | 2 |
 | Z6 | Logout and auth-state routing (`authStateChanges()` → Login/Home) | 2 |
 | Z7 | `SubjectRepository` UI wiring: Manage Subjects screen (add, edit, delete, reorder) | 5 |
 | Z8 | Profile \& Settings screen, `SettingsProvider` (theme, default length) | 5 |
@@ -781,11 +781,11 @@ For a step-by-step view of who does what and in what order, see [TASK\_ORDER.md]
 
 | Task | Owner | Depends on | Why |
 | --- | --- | --- | --- |
-| Z1 Project setup | Zoha | none | Everyone else needs the project skeleton, so this goes first |
-| Z2 Theme | Zoha | Z1 | Needs the project and `constants.dart` |
-| Z3 Routes and nav shell | Zoha | Z1, Z2 | Screens are placed inside the shell and use the theme |
-| Z4 Firebase setup | Zoha | Z1 | Needs packages added |
-| Z5 Auth screens and service | Zoha | Z2, Z4 | Uses theme and Firebase |
+| ✅ Z1 Project setup | Zoha | none | Everyone else needs the project skeleton, so this goes first |
+| ✅ Z2 Theme | Zoha | Z1 | Needs the project and `constants.dart` |
+| ✅ Z3 Routes and nav shell | Zoha | Z1, Z2 | Screens are placed inside the shell and use the theme |
+| ✅ Z4 Firebase setup | Zoha | Z1 | Needs packages added |
+| ✅ Z5 Auth screens and service | Zoha | Z2, Z4 | Uses theme and Firebase |
 | Z6 Logout and auth routing | Zoha | Z3, Z5 | Routes depend on the shell and on auth state |
 | Z7 Manage Subjects | Zoha | A3 | Needs `SubjectRepository` |
 | Z8 Profile \& Settings | Zoha | Z5, Z2 | Needs the logged-in user and theme switching |

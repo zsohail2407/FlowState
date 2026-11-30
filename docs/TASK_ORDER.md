@@ -47,7 +47,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
 | ✅ **A3** | Ali | `SessionRepository` and `SubjectRepository` | A1, A2 |
-| **Z5** | Zoha | Auth service, Splash, Login, Sign Up, Forgot Password | Z2, Z4 |
+| ✅ **Z5** | Zoha | Auth service, Splash, Login, Sign Up, Forgot Password | Z2, Z4 |
 
 > **A3 is the most important task in the project.** Session saving, History, Stats and Home all depend on it.
 
@@ -129,7 +129,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | 2 | ✅ Z2 Theme | 1 | Nothing |
 | 3 | ✅ Z4 Firebase | 1 | Nothing |
 | 4 | ✅ Z3 Routes and nav shell | 1 | Nothing |
-| 5 | Z5 Auth screens | 2 | Nothing |
+| 5 | ✅ Z5 Auth screens | 2 | Nothing |
 | 6 | Z6 Logout and routing | 2 | Nothing |
 | 7 | Z10 Login test, PR reviews | 3+ | Nothing |
 | 8 | Z7 Manage Subjects | 5 | **Ali's A3** (repositories) |
