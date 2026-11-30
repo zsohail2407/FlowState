@@ -5,6 +5,7 @@ import '../screens/auth/login_screen.dart';
 import '../screens/auth/sign_up_screen.dart';
 import '../screens/auth/splash_screen.dart';
 import '../screens/main_shell.dart';
+import '../screens/profile/profile_screen.dart';
 import '../screens/session/new_session_screen.dart';
 import '../widgets/placeholder_screen.dart';
 
@@ -39,7 +40,7 @@ class AppRoutes {
       activeSession => const PlaceholderScreen('Active Session'), // F3
       summary => const PlaceholderScreen('Summary'), // F7
       sessionDetail => const PlaceholderScreen('Session Detail'), // A8
-      profile => const PlaceholderScreen('Profile & Settings'), // Z8
+      profile => const ProfileScreen(), // Z6 log out; Z8 adds settings
       manageSubjects => const PlaceholderScreen('Manage Subjects'), // Z7
       _ => const PlaceholderScreen('Page not found'),
     };
