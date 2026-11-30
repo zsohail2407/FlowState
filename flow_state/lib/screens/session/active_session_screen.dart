@@ -19,6 +19,7 @@ class ActiveSessionScreen extends StatefulWidget {
 
 class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
   Timer? _ticker;
+  AppLifecycleListener? _lifecycle;
   bool _ending = false;
 
   SessionProvider get _session => context.read<SessionProvider>();
@@ -29,12 +30,15 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
     // the timer only REDRAWS the screen every second;
     // the time itself comes from timestamps in the provider (SRS 7.1)
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    // F5: tells us when the app goes to the background and comes back
+    _lifecycle = AppLifecycleListener(onStateChange: _onLifecycle);
     WakelockPlus.enable().catchError((_) {}); // keep screen on (FR-ACT-08)
   }
 
   @override
   void dispose() {
     _ticker?.cancel();
+    _lifecycle?.dispose();
     WakelockPlus.disable().catchError((_) {});
     super.dispose();
   }
@@ -48,17 +52,31 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
     }
   }
 
+  /// SRS 7.1: hidden/paused = left the app, resumed = came back.
+  /// inactive alone (e.g. notification shade) is ignored.
+  void _onLifecycle(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _session.appLeft();
+    } else if (state == AppLifecycleState.resumed) {
+      _session.appReturned();
+      if (mounted && _session.isTimeUp) _end();
+    }
+  }
+
   void _end() {
     if (_ending) return;
     _ending = true;
     _ticker?.cancel();
     final t = _session.finish();
+    final n = _session.interruptionCount;
     _session.reset();
 
     // F6 will save the session and F7 will open Summary here.
     // For now: show how long it was and go back Home.
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Session ended: ${Formatters.clock(t)} focused')));
+        content: Text(
+        'Session ended: ${Formatters.clock(t)}, $n interruptions')));
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.main, (_) => false);
   }
 
@@ -128,8 +146,9 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                // F5 will count real interruptions
-                Text('Interruptions: 0', style: text.titleMedium),
+                // live interruption count (FR-ACT-03)
+                Text('Interruptions: ${s.interruptionCount}',
+                    style: text.titleMedium),
                 const Spacer(),
                 Row(
                   children: [

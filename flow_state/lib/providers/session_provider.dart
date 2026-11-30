@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/subject.dart';
+import '../services/focus_tracker.dart';
 
 /// Where the session is (SRS 12.4). "away" comes later with F5.
 enum SessionState { idle, running, paused, finished }
@@ -19,6 +20,7 @@ class SessionProvider extends ChangeNotifier {
   DateTime? _startedAt;
   DateTime? _pausedAt; // set while paused
   Duration _pausedTotal = Duration.zero; // all time spent paused
+  FocusTracker _tracker = FocusTracker(); // F5: interruptions
 
   // ---------- getters for the screens ----------
 
@@ -33,6 +35,15 @@ class SessionProvider extends ChangeNotifier {
   String? get goal => _goal;
   int get plannedSeconds => _plannedSeconds;
   DateTime? get startedAt => _startedAt;
+
+  int get interruptionCount => _tracker.count; // N
+  Duration get totalAway => _tracker.totalAway; // D
+  List<AwayRecord> get interruptions => _tracker.records;
+
+  /// When the countdown will reach 0 (moves later after each pause).
+  DateTime get plannedEndAt => (_startedAt ?? DateTime.now())
+      .add(_pausedTotal)
+      .add(Duration(seconds: _plannedSeconds));
 
   /// Session time T so far: time since start minus paused time,
   /// never more than the planned length.
@@ -75,6 +86,7 @@ class SessionProvider extends ChangeNotifier {
     _startedAt = DateTime.now();
     _pausedAt = null;
     _pausedTotal = Duration.zero;
+    _tracker = FocusTracker();
     _state = SessionState.running;
     notifyListeners();
   }
@@ -96,10 +108,24 @@ class SessionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// F5: the app went to the background. Ignored while paused (FR-ACT-04).
+  void appLeft() {
+    if (!isRunning) return;
+    _tracker.appLeft(DateTime.now());
+  }
+
+  /// F5: the app came back. Counts it if the user was away 3 s or more.
+  void appReturned() {
+    if (!hasSession) return;
+    _tracker.appReturned(DateTime.now(), plannedEnd: plannedEndAt);
+    notifyListeners();
+  }
+
   /// running/paused -> finished. Returns the session time T.
   /// F6 will calculate the score and save the session here.
   Duration finish() {
     if (isPaused) resume();
+    if (_tracker.isAway) appReturned();
     final t = activeTime;
     _state = SessionState.finished;
     notifyListeners();
@@ -115,6 +141,7 @@ class SessionProvider extends ChangeNotifier {
     _startedAt = null;
     _pausedAt = null;
     _pausedTotal = Duration.zero;
+    _tracker = FocusTracker();
     notifyListeners();
   }
 }
