@@ -1,6 +1,10 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/session_repository.dart';
+import '../models/focus_session.dart';
+import '../models/interruption.dart';
 import '../models/subject.dart';
+import '../services/focus_score_calculator.dart';
 import '../services/focus_tracker.dart';
 
 /// Where the session is (SRS 12.4). "away" comes later with F5.
@@ -13,7 +17,15 @@ enum SessionState { idle, running, paused, finished }
 /// counting timer ticks, so the countdown stays right even if the
 /// app was in the background (SRS 7.1).
 class SessionProvider extends ChangeNotifier {
+  /// Tests can pass a repository; the app uses the real one.
+  SessionProvider({SessionRepository? repository})
+      : _repository = repository;
+
+  SessionRepository? _repository;
+  SessionRepository get _repo => _repository ??= SessionRepository();
+
   SessionState _state = SessionState.idle;
+  String _userId = '';
   Subject? _subject;
   String? _goal;
   int _plannedSeconds = 0; // P
@@ -21,6 +33,15 @@ class SessionProvider extends ChangeNotifier {
   DateTime? _pausedAt; // set while paused
   Duration _pausedTotal = Duration.zero; // all time spent paused
   FocusTracker _tracker = FocusTracker(); // F5: interruptions
+
+  // F6: longest streak L (longest time in the app without leaving)
+  Duration _activeAtLeft = Duration.zero;
+  Duration _streakStart = Duration.zero;
+  Duration _longestStreak = Duration.zero;
+
+  // F6: the last saved session, for the Summary screen (F7)
+  FocusSession? _lastFinished;
+  String _lastSubjectName = '';
 
   // ---------- getters for the screens ----------
 
@@ -39,6 +60,9 @@ class SessionProvider extends ChangeNotifier {
   int get interruptionCount => _tracker.count; // N
   Duration get totalAway => _tracker.totalAway; // D
   List<AwayRecord> get interruptions => _tracker.records;
+
+  FocusSession? get lastFinished => _lastFinished;
+  String get lastSubjectName => _lastSubjectName;
 
   /// When the countdown will reach 0 (moves later after each pause).
   DateTime get plannedEndAt => (_startedAt ?? DateTime.now())
@@ -76,10 +100,12 @@ class SessionProvider extends ChangeNotifier {
 
   /// Begin Focus: idle -> running.
   void start({
+    required String userId,
     required Subject subject,
     required int plannedMinutes,
     String? goal,
   }) {
+    _userId = userId;
     _subject = subject;
     _goal = (goal == null || goal.trim().isEmpty) ? null : goal.trim();
     _plannedSeconds = plannedMinutes * 60;
@@ -87,6 +113,7 @@ class SessionProvider extends ChangeNotifier {
     _pausedAt = null;
     _pausedTotal = Duration.zero;
     _tracker = FocusTracker();
+    _resetStreak();
     _state = SessionState.running;
     notifyListeners();
   }
@@ -111,25 +138,101 @@ class SessionProvider extends ChangeNotifier {
   /// F5: the app went to the background. Ignored while paused (FR-ACT-04).
   void appLeft() {
     if (!isRunning) return;
+    if (!_tracker.isAway) _activeAtLeft = activeTime;
     _tracker.appLeft(DateTime.now());
   }
 
   /// F5: the app came back. Counts it if the user was away 3 s or more.
   void appReturned() {
     if (!hasSession) return;
-    _tracker.appReturned(DateTime.now(), plannedEnd: plannedEndAt);
+    final counted =
+        _tracker.appReturned(DateTime.now(), plannedEnd: plannedEndAt);
+    if (counted != null) {
+      // the streak before leaving ends here, a new one starts now
+      _closeStreak(_activeAtLeft);
+      _streakStart = activeTime;
+    }
     notifyListeners();
   }
 
-  /// running/paused -> finished. Returns the session time T.
-  /// F6 will calculate the score and save the session here.
-  Duration finish() {
+  /// running/paused -> finished (F6).
+  /// Calculates the score (F1) and saves the session and its
+  /// interruptions. Returns the saved session, or null if it was
+  /// under 1 minute and therefore not saved (FR-ACT-10).
+  Future<FocusSession?> finish() async {
+    if (!hasSession) return null;
     if (isPaused) resume();
     if (_tracker.isAway) appReturned();
-    final t = activeTime;
+
+    final now = DateTime.now();
+    final endedAt = now.isAfter(plannedEndAt) ? plannedEndAt : now;
+    final t = activeTime; // T
+    _closeStreak(t); // the last streak runs until the end
     _state = SessionState.finished;
     notifyListeners();
-    return t;
+
+    if (t.inSeconds < 60) return null; // too short, not saved
+
+    final score = FocusScoreCalculator.calculate(
+      activeSeconds: t.inSeconds,
+      distractionSeconds: totalAway.inSeconds,
+      interruptionCount: interruptionCount,
+      longestStreakSeconds: _longestStreak.inSeconds,
+      plannedSeconds: _plannedSeconds,
+    );
+
+    final session = FocusSession(
+      userId: _userId,
+      subjectId: _subject!.id!,
+      goal: _goal,
+      plannedSeconds: _plannedSeconds,
+      startedAt: _startedAt!,
+      endedAt: endedAt,
+      pausedSeconds: _pausedTotal.inSeconds,
+      activeSeconds: t.inSeconds,
+      distractionSeconds: totalAway.inSeconds,
+      interruptionCount: interruptionCount,
+      longestStreakSeconds: _longestStreak.inSeconds,
+      focusScore: score,
+      status: t.inSeconds >= _plannedSeconds
+          ? SessionStatus.completed
+          : SessionStatus.endedEarly,
+    );
+
+    // save the session first (it gets an id), then its interruptions
+    final saved = await _repo.insert(session);
+    for (final r in interruptions) {
+      await _repo.insertInterruption(Interruption(
+        sessionId: saved.id!,
+        leftAt: r.leftAt,
+        returnedAt: r.returnedAt,
+        durationSeconds: r.duration.inSeconds,
+      ));
+    }
+
+    _lastFinished = saved;
+    _lastSubjectName = subjectName;
+    return saved;
+  }
+
+  /// Summary "Done": saves the note (FR-SUM-05). Used by F7.
+  Future<void> saveNote(String note) async {
+    final s = _lastFinished;
+    if (s == null || s.id == null) return;
+    final clean = note.trim().isEmpty ? null : note.trim();
+    await _repo.updateNote(s.id!, clean);
+    _lastFinished = s.copyWith(note: clean);
+  }
+
+  void _closeStreak(Duration activeNow) {
+    final streak = activeNow - _streakStart;
+    if (streak > _longestStreak) _longestStreak = streak;
+  }
+
+  void _resetStreak() {
+    _activeAtLeft = Duration.zero;
+    _streakStart = Duration.zero;
+    _longestStreak = Duration.zero;
   }
 
   /// Back to idle after the session is done.
@@ -142,6 +245,7 @@ class SessionProvider extends ChangeNotifier {
     _pausedAt = null;
     _pausedTotal = Duration.zero;
     _tracker = FocusTracker();
+    _resetStreak();
     notifyListeners();
   }
 }

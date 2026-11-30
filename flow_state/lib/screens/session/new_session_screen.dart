@@ -101,6 +101,7 @@ class _NewSessionScreenState extends State<NewSessionScreen> {
     if (!mounted) return;
     // F4: start the session, F3: open the Active Session screen
     context.read<SessionProvider>().start(
+      userId: _userId,
       subject: subject,
       plannedMinutes: minutes,
       goal: _goal.text,

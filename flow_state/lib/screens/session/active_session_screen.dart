@@ -64,19 +64,22 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
     }
   }
 
-  void _end() {
+  Future<void> _end() async {
     if (_ending) return;
     _ending = true;
     _ticker?.cancel();
-    final t = _session.finish();
-    final n = _session.interruptionCount;
-    _session.reset();
+    final session = _session; // read it before the await
+    final saved = await session.finish(); // F6: score + save
+    session.reset();
+    if (!mounted) return;
 
-    // F6 will save the session and F7 will open Summary here.
-    // For now: show how long it was and go back Home.
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-        'Session ended: ${Formatters.clock(t)}, $n interruptions')));
+    // F7 will open the Summary screen here.
+    // For now: show the result and go back Home.
+    final msg = saved == null
+        ? 'Under 1 minute, so this session was not saved.'
+        : 'Saved! Focus Score: ${saved.focusScore}';
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(msg)));
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.main, (_) => false);
   }
 
