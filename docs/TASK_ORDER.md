@@ -28,15 +28,15 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **Z2** | Zoha | Theme (`core/theme.dart`) | Z1 |
-| **Z4** | Zoha | Firebase setup and connection | Z1 |
+| ✅ **Z2** | Zoha | Theme (`core/theme.dart`) | Z1 |
+| ✅ **Z4** | Zoha | Firebase setup and connection | Z1 |
 | ✅ **A1** | Ali | Models: Subject, FocusSession, Interruption, Insight | Z1 |
 
 ### Step 3 — Build on the foundation (Week 1–2)
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **Z3** | Zoha | Routes and bottom navigation shell | Z1, Z2 |
+| ✅ **Z3** | Zoha | Routes and bottom navigation shell | Z1, Z2 |
 | ✅ **A2** | Ali | `DatabaseHelper` (tables, versioning) | A1 |
 | **F1** | Zainab | `FocusScoreCalculator` + unit tests | A1 |
 | **F4** | Zainab | `SessionProvider` | A1 |
@@ -47,7 +47,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
 | ✅ **A3** | Ali | `SessionRepository` and `SubjectRepository` | A1, A2 |
-| **Z5** | Zoha | Auth service, Splash, Login, Sign Up, Forgot Password | Z2, Z4 |
+| ✅ **Z5** | Zoha | Auth service, Splash, Login, Sign Up, Forgot Password | Z2, Z4 |
 
 > **A3 is the most important task in the project.** Session saving, History, Stats and Home all depend on it.
 
@@ -126,10 +126,10 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | # | Task | Week | Needs from a teammate |
 | --- | --- | --- | --- |
 | 1 | ✅ Z1 Project setup | 1 | Nothing, you start the project |
-| 2 | Z2 Theme | 1 | Nothing |
-| 3 | Z4 Firebase | 1 | Nothing |
-| 4 | Z3 Routes and nav shell | 1 | Nothing |
-| 5 | Z5 Auth screens | 2 | Nothing |
+| 2 | ✅ Z2 Theme | 1 | Nothing |
+| 3 | ✅ Z4 Firebase | 1 | Nothing |
+| 4 | ✅ Z3 Routes and nav shell | 1 | Nothing |
+| 5 | ✅ Z5 Auth screens | 2 | Nothing |
 | 6 | Z6 Logout and routing | 2 | Nothing |
 | 7 | Z10 Login test, PR reviews | 3+ | Nothing |
 | 8 | Z7 Manage Subjects | 5 | **Ali's A3** (repositories) |

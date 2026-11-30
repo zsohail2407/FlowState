@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../screens/auth/forgot_password_screen.dart';
+import '../screens/auth/login_screen.dart';
+import '../screens/auth/sign_up_screen.dart';
+import '../screens/auth/splash_screen.dart';
 import '../screens/main_shell.dart';
 import '../widgets/placeholder_screen.dart';
 
@@ -26,10 +30,10 @@ class AppRoutes {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     final Widget page = switch (settings.name) {
       main => const MainShell(),
-      splash => const PlaceholderScreen('Splash'), // Z5
-      login => const PlaceholderScreen('Login'), // Z5
-      signUp => const PlaceholderScreen('Sign Up'), // Z5
-      forgotPassword => const PlaceholderScreen('Forgot Password'), // Z5
+      splash => const SplashScreen(),
+      login => const LoginScreen(),
+      signUp => const SignUpScreen(),
+      forgotPassword => const ForgotPasswordScreen(),
       newSession => const PlaceholderScreen('New Session'), // F2
       activeSession => const PlaceholderScreen('Active Session'), // F3
       summary => const PlaceholderScreen('Summary'), // F7
