@@ -73,14 +73,16 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
     session.reset();
     if (!mounted) return;
 
-    // F7 will open the Summary screen here.
-    // For now: show the result and go back Home.
-    final msg = saved == null
-        ? 'Under 1 minute, so this session was not saved.'
-        : 'Saved! Focus Score: ${saved.focusScore}';
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(msg)));
-    Navigator.pushNamedAndRemoveUntil(context, AppRoutes.main, (_) => false);
+    if (saved == null) {
+      // too short: tell the user and go Home (FR-ACT-10)
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Under 1 minute, so this session was not saved.')));
+      Navigator.pushNamedAndRemoveUntil(
+          context, AppRoutes.main, (_) => false);
+    } else {
+      // F7: show the result
+      Navigator.pushReplacementNamed(context, AppRoutes.summary);
+    }
   }
 
   void _showHoldHint() {

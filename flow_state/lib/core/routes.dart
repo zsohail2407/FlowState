@@ -8,6 +8,7 @@ import '../screens/main_shell.dart';
 import '../screens/profile/profile_screen.dart';
 import '../screens/session/active_session_screen.dart';
 import '../screens/session/new_session_screen.dart';
+import '../screens/session/summary_screen.dart';
 import '../widgets/placeholder_screen.dart';
 
 /// All named routes (SRS 5.2). Each owner replaces the `PlaceholderScreen`
@@ -39,7 +40,7 @@ class AppRoutes {
       forgotPassword => const ForgotPasswordScreen(),
       newSession => const NewSessionScreen(), // F2
       activeSession => const ActiveSessionScreen(), // F3
-      summary => const PlaceholderScreen('Summary'), // F7
+      summary => const SummaryScreen(), // F7
       sessionDetail => const PlaceholderScreen('Session Detail'), // A8
       profile => const ProfileScreen(), // Z6 log out; Z8 adds settings
       manageSubjects => const PlaceholderScreen('Manage Subjects'), // Z7
