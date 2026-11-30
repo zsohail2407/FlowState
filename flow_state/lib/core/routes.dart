@@ -5,6 +5,7 @@ import '../screens/auth/login_screen.dart';
 import '../screens/auth/sign_up_screen.dart';
 import '../screens/auth/splash_screen.dart';
 import '../screens/main_shell.dart';
+import '../screens/session/new_session_screen.dart';
 import '../widgets/placeholder_screen.dart';
 
 /// All named routes (SRS 5.2). Each owner replaces the `PlaceholderScreen`
@@ -34,7 +35,7 @@ class AppRoutes {
       login => const LoginScreen(),
       signUp => const SignUpScreen(),
       forgotPassword => const ForgotPasswordScreen(),
-      newSession => const PlaceholderScreen('New Session'), // F2
+      newSession => const NewSessionScreen(), // F2
       activeSession => const PlaceholderScreen('Active Session'), // F3
       summary => const PlaceholderScreen('Summary'), // F7
       sessionDetail => const PlaceholderScreen('Session Detail'), // A8
