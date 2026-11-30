@@ -10,7 +10,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 **How to read this file:** work through the steps from top to bottom. Tasks in the same step can be done **at the same time** by different people. A task may only start when everything in its **Waits for** column is done. "Nothing" means it can start right away.
 
-**✅ = done** (last updated 30 Nov 2026).
+**✅ = done**
 
 ---
 
