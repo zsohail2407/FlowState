@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants.dart';
+import '../../core/routes.dart';
 import '../../core/theme.dart';
 import '../../data/subject_repository.dart';
 import '../../models/subject.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/session_provider.dart';
 
 /// S6 New Session: pick a subject, optional goal, a length, then Begin Focus.
 class NewSessionScreen extends StatefulWidget {
@@ -97,11 +99,13 @@ class _NewSessionScreenState extends State<NewSessionScreen> {
         );
 
     if (!mounted) return;
-    setState(() => _starting = false);
-    // for now just show what would start; F4 + F3 will start the real session
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Starting ${subject.name} for $minutes min')),
+    // F4: start the session, F3: open the Active Session screen
+    context.read<SessionProvider>().start(
+      subject: subject,
+      plannedMinutes: minutes,
+      goal: _goal.text,
     );
+    Navigator.pushReplacementNamed(context, AppRoutes.activeSession);
   }
 
   @override

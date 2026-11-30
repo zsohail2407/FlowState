@@ -6,6 +6,7 @@ import 'core/constants.dart';
 import 'core/routes.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
+import 'providers/session_provider.dart';
 import 'services/auth_service.dart';
 
 /// Root widget. Providers are registered here so every screen can read them.
@@ -32,6 +33,8 @@ class _FlowStateAppState extends State<FlowStateApp> {
         else
           ChangeNotifierProvider<AuthProvider>(
               create: (_) => AuthProvider(AuthService())),
+        ChangeNotifierProvider<SessionProvider>(
+            create: (_) => SessionProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
