@@ -38,8 +38,8 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | --- | --- | --- | --- |
 | ✅ **Z3** | Zoha | Routes and bottom navigation shell | Z1, Z2 |
 | ✅ **A2** | Ali | `DatabaseHelper` (tables, versioning) | A1 |
-| **F1** | Zainab | `FocusScoreCalculator` + unit tests | A1 |
-| **F4** | Zainab | `SessionProvider` | A1 |
+| ✅ **F1** | Zainab | `FocusScoreCalculator` + unit tests | A1 |
+| ✅ **F4** | Zainab | `SessionProvider` | A1 |
 | ✅ **A6** | Ali | `InsightsEngine` rules IN-01 to IN-03 + tests | A1 |
 
 ### Step 4 — Data layer and auth (Week 2)
@@ -55,7 +55,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **F2** | Zainab | New Session screen | Z2, Z3, A3 |
+| ✅ **F2** | Zainab | New Session screen | Z2, Z3, A3 |
 | ✅ **Z6** | Zoha | Logout and auth-state routing | Z3, Z5 |
 | **A10** | Ali | Seed demo data script (can wait until Week 6) | A3 |
 
@@ -63,19 +63,19 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **F3** | Zainab | Active Session screen: countdown, pause, state machine | F2 |
+| ✅ **F3** | Zainab | Active Session screen: countdown, pause, state machine | F2 |
 
 ### Step 7 — Tracking (Week 3)
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **F5** | Zainab | `FocusTracker`: lifecycle, 3 s grace period, interruptions | F3, F4 |
+| ✅ **F5** | Zainab | `FocusTracker`: lifecycle, 3 s grace period, interruptions | F3, F4 |
 
 ### Step 8 — Save sessions (Week 3)
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **F6** | Zainab | Save finished session and interruptions | F1, F5, A3 |
+| ✅ **F6** | Zainab | Save finished session and interruptions | F1, F5, A3 |
 
 > **F6 unlocks Ali's History, Stats and Home.** Until sessions are really saved, those screens have nothing to show.
 
@@ -83,7 +83,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
-| **F7** | Zainab | Summary screen + score ring | F1, F6 |
+| ✅ **F7** | Zainab | Summary screen + score ring | F1, F6 |
 | **A4** | Ali | History list, swipe-to-delete with Undo | A3, Z3, F6 |
 | **A5** | Ali | Stats screen: week chart | A3, F6 |
 
@@ -140,13 +140,13 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 
 | # | Task | Week | Needs from a teammate |
 | --- | --- | --- | --- |
-| 1 | F1 Score calculator + tests | 1–2 | **Ali's A1** (models) |
-| 2 | F4 SessionProvider | 2 | **Ali's A1** (models) |
-| 3 | F2 New Session screen | 2 | **Zoha's Z2, Z3** (theme, nav) and **Ali's A3** (repositories) |
-| 4 | F3 Active Session screen | 2 | Nothing new |
-| 5 | F5 FocusTracker | 3 | Nothing new |
-| 6 | F6 Save session | 3 | **Ali's A3** (repositories) |
-| 7 | F7 Summary + score ring | 3 | Nothing new |
+| 1 | ✅ F1 Score calculator + tests | 1–2 | **Ali's A1** (models) |
+| 2 | ✅ F4 SessionProvider | 2 | **Ali's A1** (models) |
+| 3 | ✅ F2 New Session screen | 2 | **Zoha's Z2, Z3** (theme, nav) and **Ali's A3** (repositories) |
+| 4 | ✅ F3 Active Session screen | 2 | Nothing new |
+| 5 | ✅ F5 FocusTracker | 3 | Nothing new |
+| 6 | ✅ F6 Save session | 3 | **Ali's A3** (repositories) |
+| 7 | ✅ F7 Summary + score ring | 3 | Nothing new |
 | 8 | F8 Hold-to-end, double-tap | 5 | Nothing new |
 | 9 | F9 Recovery, animations | 5 | Nothing new |
 | 10 | F10 Widget tests | 5–6 | Nothing new |
