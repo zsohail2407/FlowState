@@ -24,6 +24,22 @@ class FakeSessionRepository extends SessionRepository {
   }
 
   @override
+  Future<List<FocusSession>> getByRange(
+    String userId,
+    DateTime from,
+    DateTime to,
+  ) async {
+    final list = sessions
+        .where((s) =>
+            s.userId == userId &&
+            !s.startedAt.isBefore(from) &&
+            s.startedAt.isBefore(to))
+        .toList()
+      ..sort((a, b) => a.startedAt.compareTo(b.startedAt));
+    return list;
+  }
+
+  @override
   Future<void> delete(int sessionId) async {
     deletedIds.add(sessionId);
     sessions.removeWhere((s) => s.id == sessionId);
@@ -57,14 +73,19 @@ FocusSession fakeSession(
   int subjectId = 1,
   int score = 80,
   String userId = 'u1',
+  int activeSeconds = 2700,
+  int distractionSeconds = 0,
+  int longestStreakSeconds = 0,
 }) => FocusSession(
   id: id,
   userId: userId,
   subjectId: subjectId,
   plannedSeconds: 2700,
   startedAt: startedAt,
-  endedAt: startedAt.add(const Duration(minutes: 45)),
-  activeSeconds: 2700,
+  endedAt: startedAt.add(Duration(seconds: activeSeconds)),
+  activeSeconds: activeSeconds,
+  distractionSeconds: distractionSeconds,
+  longestStreakSeconds: longestStreakSeconds,
   focusScore: score,
   status: SessionStatus.completed,
 );

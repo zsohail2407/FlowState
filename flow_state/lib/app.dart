@@ -7,16 +7,23 @@ import 'core/routes.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/history_provider.dart';
+import 'providers/stats_provider.dart';
 import 'services/auth_service.dart';
 
 /// Root widget. Providers are registered here so every screen can read them.
 class FlowStateApp extends StatefulWidget {
-  /// [authProvider] and [historyProvider] let tests supply fakes; the real
+  /// The providers can be passed in by tests (with fakes inside); the real
   /// app leaves them null.
-  const FlowStateApp({super.key, this.authProvider, this.historyProvider});
+  const FlowStateApp({
+    super.key,
+    this.authProvider,
+    this.historyProvider,
+    this.statsProvider,
+  });
 
   final AuthProvider? authProvider;
   final HistoryProvider? historyProvider;
+  final StatsProvider? statsProvider;
 
   @override
   State<FlowStateApp> createState() => _FlowStateAppState();
@@ -41,6 +48,11 @@ class _FlowStateAppState extends State<FlowStateApp> {
         else
           ChangeNotifierProvider<HistoryProvider>(
               create: (_) => HistoryProvider()),
+        if (widget.statsProvider != null)
+          ChangeNotifierProvider<StatsProvider>.value(
+              value: widget.statsProvider!)
+        else
+          ChangeNotifierProvider<StatsProvider>(create: (_) => StatsProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
