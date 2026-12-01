@@ -7,6 +7,7 @@ import 'core/routes.dart';
 import 'core/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/history_provider.dart';
+import 'providers/session_provider.dart';
 import 'providers/stats_provider.dart';
 import 'services/auth_service.dart';
 
@@ -53,6 +54,8 @@ class _FlowStateAppState extends State<FlowStateApp> {
               value: widget.statsProvider!)
         else
           ChangeNotifierProvider<StatsProvider>(create: (_) => StatsProvider()),
+        ChangeNotifierProvider<SessionProvider>(
+            create: (_) => SessionProvider()),
       ],
       child: MaterialApp(
         title: AppConstants.appName,
