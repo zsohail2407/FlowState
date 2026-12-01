@@ -84,7 +84,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | Task | Who | What | Waits for |
 | --- | --- | --- | --- |
 | ✅ **F7** | Zainab | Summary screen + score ring | F1, F6 |
-| **A4** | Ali | History list, swipe-to-delete with Undo | A3, Z3, F6 |
+| ✅ **A4** | Ali | History list, swipe-to-delete with Undo | A3, Z3, F6 |
 | **A5** | Ali | Stats screen: week chart | A3, F6 |
 
 ### **HALFWAY MARK — end of Week 3**
@@ -159,7 +159,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | 2 | ✅ A2 DatabaseHelper | 1 | Nothing new |
 | 3 | ✅ A3 Repositories | 1–2 | Nothing new |
 | 4 | ✅ A6 InsightsEngine + tests | 2–3 | Nothing new |
-| 5 | A4 History list | 3 | **Zoha's Z3** (nav) and **Zainab's F6** (saved sessions) |
+| 5 | ✅ A4 History list | 3 | **Zoha's Z3** (nav) and **Zainab's F6** (saved sessions) |
 | 6 | A5 Stats week chart | 4 | **Zainab's F6** (saved sessions) |
 | 7 | A7 Insights screen | 4 | **Zoha's Z3** (nav) |
 | 8 | A8 Session Detail, Home data | 4 | **Zainab's F6** |
