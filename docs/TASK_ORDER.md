@@ -57,7 +57,7 @@ Who does what, in what order, and what each task is waiting for. Task details li
 | --- | --- | --- | --- |
 | ✅ **F2** | Zainab | New Session screen | Z2, Z3, A3 |
 | ✅ **Z6** | Zoha | Logout and auth-state routing | Z3, Z5 |
-| **A10** | Ali | Seed demo data script (can wait until Week 6) | A3 |
+| ✅ **A10** | Ali | Seed demo data script (can wait until Week 6) | A3 |
 
 ### Step 6 — Active session (Week 2)
 
@@ -164,7 +164,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | 7 | A7 Insights screen | 4 | **Zoha's Z3** (nav) |
 | 8 | A8 Session Detail, Home data | 4 | **Zainab's F6** |
 | 9 | A9 Month view, more rules | 5 | Nothing new |
-| 10 | A10 Seed data | 6 | Nothing new |
+| 10 | ✅ A10 Seed data | 6 | Nothing new |
 
 ---
 
