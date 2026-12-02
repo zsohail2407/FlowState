@@ -738,7 +738,7 @@ Task IDs are used in the dependency table in 14.3. Week numbers match [Section 1
 | ✅ Z4 | Firebase project setup and connection (`main.dart`) | 1 |
 | ✅ Z5 | `AuthService`, `AuthProvider`, Splash, Login, Sign Up, Forgot Password | 2 |
 | ✅ Z6 | Logout and auth-state routing (`authStateChanges()` → Login/Home) | 2 |
-| Z7 | `SubjectRepository` UI wiring: Manage Subjects screen (add, edit, delete, reorder) | 5 |
+| ✅ Z7 | `SubjectRepository` UI wiring: Manage Subjects screen (add, edit, delete, reorder) | 5 |
 | Z8 | Profile \& Settings screen, `SettingsProvider` (theme, default length) | 5 |
 | Z9 | Light theme, empty states, polish of shell screens | 5 |
 | Z10 | Login form widget test; review and merge PRs throughout | 3-6 |
@@ -787,7 +787,7 @@ For a step-by-step view of who does what and in what order, see [TASK\_ORDER.md]
 | ✅ Z4 Firebase setup | Zoha | Z1 | Needs packages added |
 | ✅ Z5 Auth screens and service | Zoha | Z2, Z4 | Uses theme and Firebase |
 | ✅ Z6 Logout and auth routing | Zoha | Z3, Z5 | Routes depend on the shell and on auth state |
-| Z7 Manage Subjects | Zoha | A3 | Needs `SubjectRepository` |
+| ✅ Z7 Manage Subjects | Zoha | A3 | Needs `SubjectRepository` |
 | Z8 Profile \& Settings | Zoha | Z5, Z2 | Needs the logged-in user and theme switching |
 | Z9 Light theme and polish | Zoha | Z2, all screens exist | Polishes finished screens |
 | A1 Models | Ali | Z1 | Needs the project to exist (can be drafted in parallel) |

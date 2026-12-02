@@ -99,7 +99,7 @@ Done by now: **Z1–Z6, F1–F7, A1–A4.** Demo: sign up → start session → 
 | **A8** | Ali | Session Detail screen, Home with real data | A3, F6, A4 |
 | **F8** | Zainab | Hold-to-end button, double-tap pause | F3 |
 | **F9** | Zainab | Recovery of unfinished sessions, animations | F6, F7 |
-| **Z7** | Zoha | Manage Subjects screen | A3, Z3 |
+| ✅ **Z7** | Zoha | Manage Subjects screen | A3, Z3 |
 | **Z8** | Zoha | Profile & Settings, `SettingsProvider` | Z2, Z5 |
 
 ### Step 11 — Polish (Week 5–6)
@@ -132,7 +132,7 @@ Do your tasks in this order. "Needs" shows which teammate's work you must wait f
 | 5 | ✅ Z5 Auth screens | 2 | Nothing |
 | 6 | ✅ Z6 Logout and routing | 2 | Nothing |
 | 7 | Z10 Login test, PR reviews | 3+ | Nothing |
-| 8 | Z7 Manage Subjects | 5 | **Ali's A3** (repositories) |
+| 8 | ✅ Z7 Manage Subjects | 5 | **Ali's A3** (repositories) |
 | 9 | Z8 Profile & Settings | 5 | Nothing |
 | 10 | Z9 Light theme and polish | 5–6 | Other screens being finished |
 
