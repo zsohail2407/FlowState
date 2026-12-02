@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/routes.dart';
 import '../../core/theme.dart';
 import '../../providers/auth_provider.dart';
 
@@ -70,6 +71,16 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.label_outline),
+              title: const Text('Manage subjects'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRoutes.manageSubjects),
             ),
           ),
           const SizedBox(height: 32),

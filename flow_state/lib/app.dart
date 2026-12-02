@@ -5,15 +5,18 @@ import 'core/auth_router.dart';
 import 'core/constants.dart';
 import 'core/routes.dart';
 import 'core/theme.dart';
+import 'data/subject_repository.dart';
 import 'providers/auth_provider.dart';
+import 'providers/subject_provider.dart';
 import 'services/auth_service.dart';
 
 /// Root widget. Providers are registered here so every screen can read them.
 class FlowStateApp extends StatefulWidget {
   /// [authProvider] lets tests supply a fake; the real app leaves it null.
-  const FlowStateApp({super.key, this.authProvider});
+  const FlowStateApp({super.key, this.authProvider, this.subjectRepository});
 
   final AuthProvider? authProvider;
+  final SubjectRepository? subjectRepository;
 
   @override
   State<FlowStateApp> createState() => _FlowStateAppState();
@@ -32,6 +35,9 @@ class _FlowStateAppState extends State<FlowStateApp> {
         else
           ChangeNotifierProvider<AuthProvider>(
               create: (_) => AuthProvider(AuthService())),
+        ChangeNotifierProvider<SubjectProvider>(
+            create: (_) => SubjectProvider(
+                widget.subjectRepository ?? SubjectRepository())),
       ],
       child: MaterialApp(
         title: AppConstants.appName,

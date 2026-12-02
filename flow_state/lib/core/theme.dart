@@ -32,6 +32,18 @@ class AppColors {
   static const scoreTough = Color(0xFFE88A80); // coral
 
   static const error = scoreTough;
+
+  /// Colors a user can pick for a subject (ARGB ints are stored in the DB).
+  static const subjectPalette = <Color>[
+    Color(0xFFA9C7E9), // blue
+    Color(0xFFA8D8C8), // mint
+    Color(0xFFE8C27A), // amber
+    Color(0xFFE88A80), // coral
+    Color(0xFFC3A6E8), // lavender
+    Color(0xFFE8A6C9), // pink
+    Color(0xFF8FD3E0), // cyan
+    Color(0xFFB9D98A), // lime
+  ];
 }
 
 /// Color for a focus score, using the bands in [AppConstants].
