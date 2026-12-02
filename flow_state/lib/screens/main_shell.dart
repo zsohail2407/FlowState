@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../core/routes.dart';
 import '../core/theme.dart';
+import '../providers/auth_provider.dart';
+import '../providers/history_provider.dart';
+import '../providers/stats_provider.dart';
 import 'history/history_screen.dart';
 import 'home/home_screen.dart';
 import 'insights/insights_screen.dart';
@@ -20,6 +24,18 @@ class _MainShellState extends State<MainShell> {
   int _index = 0;
 
   static const _titles = ['Home', 'Stats', 'Insights', 'History'];
+  static const _statsTab = 1;
+  static const _historyTab = 3;
+
+  void _selectTab(int i) {
+    setState(() => _index = i);
+    // Reload Stats and History every time they are opened, so newly saved
+    // sessions show.
+    final uid = context.read<AuthProvider>().user?.uid;
+    if (uid == null) return;
+    if (i == _statsTab) context.read<StatsProvider>().load(uid);
+    if (i == _historyTab) context.read<HistoryProvider>().load(uid);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +78,7 @@ class _MainShellState extends State<MainShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: _selectTab,
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.home_outlined),

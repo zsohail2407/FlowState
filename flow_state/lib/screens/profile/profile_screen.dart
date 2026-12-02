@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routes.dart';
 import '../../core/theme.dart';
+import '../../data/demo_seeder.dart';
 import '../../providers/auth_provider.dart';
 
 /// Profile & Settings. Z6 added the account card and Log out.
@@ -32,6 +34,23 @@ class ProfileScreen extends StatelessWidget {
     );
     // On success the app routes to Login by itself (see AuthRouter).
     if (confirmed == true) await auth.signOut();
+  }
+
+  /// Debug builds only (A10): fills this account with demo sessions.
+  Future<void> _loadDemoData(BuildContext context) async {
+    final user = context.read<AuthProvider>().user;
+    if (user == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final added = await DemoSeeder().seed(user.uid);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          added == 0
+              ? 'This account already has sessions. Use a new account.'
+              : 'Added $added demo sessions.',
+        ),
+      ),
+    );
   }
 
   @override
@@ -83,6 +102,15 @@ class ProfileScreen extends StatelessWidget {
                   Navigator.pushNamed(context, AppRoutes.manageSubjects),
             ),
           ),
+          // kDebugMode is false in release builds, so users never see this.
+          if (kDebugMode) ...[
+            const SizedBox(height: 16),
+            TextButton.icon(
+              onPressed: () => _loadDemoData(context),
+              icon: const Icon(Icons.science_outlined),
+              label: const Text('Load demo data (debug)'),
+            ),
+          ],
           const SizedBox(height: 32),
           OutlinedButton.icon(
             onPressed: () => _confirmLogOut(context),
