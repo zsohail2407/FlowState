@@ -6,6 +6,7 @@ import '../models/interruption.dart';
 import '../models/subject.dart';
 import '../services/focus_score_calculator.dart';
 import '../services/focus_tracker.dart';
+import '../services/streak_calculator.dart';
 
 /// Where the session is (SRS 12.4). "away" comes later with F5.
 enum SessionState { idle, running, paused, finished }
@@ -222,6 +223,18 @@ class SessionProvider extends ChangeNotifier {
     final clean = note.trim().isEmpty ? null : note.trim();
     await _repo.updateNote(s.id!, clean);
     _lastFinished = s.copyWith(note: clean);
+  }
+
+  /// F15: the user's daily streak, for the Summary screen (FR-SUM-09).
+  /// Returns null if the sessions can't be loaded, so Summary still works.
+  Future<DailyStreak?> loadDailyStreak(String userId) async {
+    try {
+      final sessions = await _repo.getFinished(userId);
+      return StreakCalculator.calculate(
+          sessions: sessions, now: DateTime.now());
+    } catch (_) {
+      return null;
+    }
   }
 
   void _closeStreak(Duration activeNow) {

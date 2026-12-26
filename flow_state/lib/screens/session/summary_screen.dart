@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/session_provider.dart';
 import '../../services/focus_score_calculator.dart';
+import '../../services/streak_calculator.dart';
 import '../../widgets/score_ring.dart';
 
 /// S8 Summary (F7): score ring, message, numbers, note, Done.
@@ -20,6 +21,21 @@ class SummaryScreen extends StatefulWidget {
 class _SummaryScreenState extends State<SummaryScreen> {
   final _note = TextEditingController();
   bool _saving = false;
+  DailyStreak? _dailyStreak; // null while loading or if it failed
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDailyStreak();
+  }
+
+  Future<void> _loadDailyStreak() async {
+    final provider = context.read<SessionProvider>();
+    final session = provider.lastFinished;
+    if (session == null) return;
+    final streak = await provider.loadDailyStreak(session.userId);
+    if (mounted) setState(() => _dailyStreak = streak);
+  }
 
   @override
   void dispose() {
@@ -78,6 +94,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
               _row('Interruptions', '${s.interruptionCount}'),
               _row('Best streak', _minutes(s.longestStreakSeconds)),
               _row('Time away', _minutes(s.distractionSeconds)),
+              // daily streak (FR-SUM-09)
+              if (_dailyStreak != null) ..._streakRows(_dailyStreak!),
               const SizedBox(height: 24),
               // optional note (FR-SUM-04)
               TextField(
@@ -109,6 +127,20 @@ class _SummaryScreenState extends State<SummaryScreen> {
     final d = Duration(seconds: seconds);
     return d.inMinutes < 1 ? Formatters.clock(d) : Formatters.shortDuration(d);
   }
+
+  List<Widget> _streakRows(DailyStreak streak) {
+    return [
+      _row('Daily streak', _days(streak.current)),
+      if (!streak.countsToday)
+        Text(
+          'Reach ${StreakCalculator.minFocusedMinutes} focused minutes '
+          'today to add a day.',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+    ];
+  }
+
+  String _days(int days) => days == 1 ? '1 day' : '$days days';
 
   Widget _row(String label, String value) {
     final text = Theme.of(context).textTheme;
